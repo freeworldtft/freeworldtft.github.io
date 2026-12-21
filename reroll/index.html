@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3성 리롤 시뮬레이터 — 몇 골드면 뜰까?</title>
+<meta name="description" content="롤토체스 상점 확률 그대로 리롤해 보는 시뮬레이터. 원하는 챔피언 3성까지 몇 골드가 드는지 직접 돌려 보세요.">
+<meta property="og:title" content="3성 리롤 시뮬레이터 — 몇 골드면 뜰까?">
+<meta property="og:description" content="롤토체스 상점 확률 그대로. 내 리롤 운은 상위 몇 %?">
+<meta property="og:image" content="https://freeworldtft.github.io/img/og.png">
+<link rel="icon" href="../img/favicon.png?v=2">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#0d0f14;--bg2:#141821;--card:#1a1e28;--line:#2a2f3c;--tx:#eef0f4;--tx2:#aab0bc;--tx3:#7c8392;--amber:#f0c95a;--ac:#5b9bff;
+  --c1:#9aa1ad;--c2:#1fbf8f;--c3:#3a8fe0;--c4:#c25be0;--c5:#ffb93b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1b2438,transparent),var(--bg);color:var(--tx);min-height:100vh;
+  font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent}
+a{color:#8bb8ff;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;gap:10px;height:56px}
+header a.home{display:flex;align-items:center;gap:8px;color:var(--tx2);font-weight:700;font-size:.92rem}
+header img{width:28px;height:28px}
+header .sp{margin-left:auto;color:var(--tx3);font-size:.82rem}
+h1{font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.25;letter-spacing:-.02em;margin:18px 0 6px}
+.sub{color:var(--tx2);margin:0 0 22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.lab{font-weight:800;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+.lab small{color:var(--tx3);font-weight:500}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--bg2);padding:6px 14px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--tx2)}
+.tabs button.on{color:#111;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.pick{border:2px solid transparent;background:var(--bg2);border-radius:12px;padding:6px 4px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;color:var(--tx2)}
+.pick img{width:48px;height:48px;border-radius:9px}
+.pick.on{border-color:var(--amber);color:var(--tx);background:#262217}
+.row{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px}
+.row>div{flex:1 1 200px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-width:44px;border:1px solid var(--line);background:var(--bg2);padding:7px 10px;border-radius:10px;font-weight:700}
+.chips button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.step{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{width:40px;height:38px;border:0;background:var(--bg2);font-size:1.2rem}
+.step b{min-width:44px;text-align:center}
+.hint{color:var(--tx3);font-size:.82rem;margin-top:6px}
+.big{display:block;width:100%;margin-top:22px;padding:15px;border:0;border-radius:14px;background:var(--amber);color:#1a1300;font-weight:800;font-size:1.1rem}
+.big:hover{filter:brightness(1.06)}
+
+/* game */
+#game{display:none}
+.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hud .tg{display:flex;align-items:center;gap:10px}
+.hud .tg img{width:52px;height:52px;border-radius:10px;border:2px solid var(--amber)}
+.hud .tg b{display:block;font-size:1.05rem}
+.pips{display:flex;gap:3px;margin-top:3px}
+.pips i{width:12px;height:12px;border-radius:3px;background:#2c3240}
+.pips i.on{background:var(--amber)}
+.pips i:nth-child(3n){margin-right:5px}
+.nums{margin-left:auto;display:flex;gap:18px}
+.nums div{text-align:right}
+.nums b{display:block;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.nums span{font-size:.78rem;color:var(--tx3)}
+.shop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0 14px}
+.card{position:relative;aspect-ratio:3/3.6;border-radius:12px;border:2px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;overflow:hidden;transition:transform .08s}
+.card img{width:72%;max-width:84px;aspect-ratio:1;border-radius:10px}
+.card .nm{font-size:.78rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.card .g{position:absolute;top:5px;right:7px;font-size:.72rem;font-weight:800;color:var(--tx3)}
+.card.empty{opacity:.25}
+.card.hit{box-shadow:0 0 0 2px var(--amber),0 0 24px rgba(240,201,90,.45);animation:pulse 1s infinite}
+.card.hit::after{content:"클릭해서 구매";position:absolute;bottom:0;left:0;right:0;background:var(--amber);color:#1a1300;font-size:.68rem;font-weight:800;text-align:center;padding:2px 0}
+.card:active{transform:scale(.96)}
+@keyframes pulse{50%{box-shadow:0 0 0 2px var(--amber),0 0 8px rgba(240,201,90,.2)}}
+.ctl{display:flex;gap:8px}
+.ctl .roll{flex:1;padding:15px;border:0;border-radius:14px;background:var(--ac);color:#fff;font-weight:800;font-size:1.08rem}
+.ctl .roll kbd{font:inherit;font-size:.8rem;opacity:.7;margin-left:6px}
+.ctl .sub2{padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);font-weight:700;font-size:.9rem;color:var(--tx2)}
+.flash{position:fixed;left:50%;top:22%;transform:translate(-50%,0);background:#2a1d1d;border:1px solid #6b3434;color:#ffb3b3;font-weight:800;padding:8px 16px;border-radius:999px;opacity:0;transition:.2s;pointer-events:none;z-index:30}
+.flash.on{opacity:1}
+
+/* result */
+#res{display:none}
+.rhead{display:flex;align-items:center;gap:16px}
+.rhead img{width:76px;height:76px;border-radius:14px;border:3px solid var(--amber)}
+.rhead .t{color:var(--tx2);font-weight:700}
+.rhead .v{font-size:clamp(2.2rem,7vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.verdict{font-size:1.35rem;font-weight:800;margin:18px 0 4px}
+.rk{color:var(--tx2);margin:0}
+.hist{display:flex;align-items:flex-end;gap:2px;height:90px;margin:18px 0 4px}
+.hist i{flex:1;background:#2c3445;border-radius:3px 3px 0 0;min-height:2px}
+.hist i.me{background:var(--amber)}
+.axis{display:flex;justify-content:space-between;font-size:.75rem;color:var(--tx3)}
+.rbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.rbtn button,.rbtn a{padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-weight:800;text-align:center;color:var(--tx)}
+.rbtn .pri{grid-column:1/-1;background:var(--amber);border:0;color:#1a1300}
+.cta{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border-radius:14px;background:linear-gradient(120deg,#1b2233,#241f15);border:1px solid var(--line)}
+.cta img{width:52px;height:52px}
+.cta b{display:block}
+.cta span{color:var(--tx2);font-size:.9rem}
+.cta a{margin-left:auto;white-space:nowrap;background:var(--ac);color:#fff;font-weight:800;padding:10px 14px;border-radius:10px}
+footer{color:var(--tx3);font-size:.8rem;padding:28px 0 40px;line-height:1.7}
+@media (max-width:560px){
+  .panel{padding:16px}
+  .nums{gap:12px}.nums b{font-size:1.25rem}
+  .shop{gap:5px}.card{padding:4px}.card .nm{font-size:.7rem}
+  .cta{flex-wrap:wrap}.cta a{margin-left:0}
+}
+@media (max-height:520px) and (orientation:landscape){
+  h1{margin-top:6px}.sub{margin-bottom:12px}
+  .card{aspect-ratio:3/2.6}.card img{width:52%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="../"><img src="../img/mascot.webp?v=2" alt="">FreeWorld</a>
+    <span class="sp">롤토체스 · 비공식 팬 페이지</span>
+  </header>
+
+  <!-- 설정 -->
+  <section id="setup">
+    <h1>3성 리롤 시뮬레이터</h1>
+    <p class="sub">상점 확률 그대로 돌려 봅니다. 과연 몇 골드에 3성이 뜰까요?</p>
+    <div class="panel">
+      <p class="lab">누구 3성 노리세요?</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="grid" id="grid"></div>
+      <div class="row">
+        <div>
+          <p class="lab">레벨 <small>보통 이 레벨에서 돌려요</small></p>
+          <div class="chips" id="lv"></div>
+        </div>
+        <div>
+          <p class="lab">이미 가진 개수</p>
+          <div class="step"><button data-d="-1" data-k="own">−</button><b id="own">0</b><button data-d="1" data-k="own">+</button></div>
+        </div>
+        <div>
+          <p class="lab">겹치는 사람이 가져간 개수</p>
+          <div class="step"><button data-d="-1" data-k="oth">−</button><b id="oth">0</b><button data-d="1" data-k="oth">+</button></div>
+          <div class="hint" id="othHint"></div>
+        </div>
+      </div>
+      <button class="big" id="go">리롤 시작</button>
+    </div>
+  </section>
+
+  <!-- 게임 -->
+  <section id="game">
+    <div class="panel" style="margin-top:18px">
+      <div class="hud">
+        <div class="tg"><img id="gImg" alt=""><div><b id="gName"></b><div class="pips" id="pips"></div></div></div>
+        <div class="nums">
+          <div><b id="gGold">0</b><span>쓴 골드</span></div>
+          <div><b id="gRoll">0</b><span>리롤</span></div>
+        </div>
+      </div>
+      <div class="shop" id="shop"></div>
+      <div class="ctl">
+        <button class="roll" id="roll">리롤 2골드<kbd>D</kbd></button>
+        <button class="sub2" id="auto">끝까지 자동</button>
+        <button class="sub2" id="quit">그만</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="res">
+    <div class="panel" style="margin-top:18px">
+      <div class="rhead">
+        <img id="rImg" alt="">
+        <div><div class="t" id="rTitle"></div><div class="v" id="rGold"></div></div>
+      </div>
+      <div class="verdict" id="rVerdict"></div>
+      <p class="rk" id="rRank"></p>
+      <div class="hist" id="hist"></div>
+      <div class="axis"><span>적게 씀</span><span>같은 조건 1,000판 분포</span><span>많이 씀</span></div>
+      <div class="rbtn">
+        <button class="pri" id="share">결과 이미지 공유</button>
+        <button id="again">한 번 더</button>
+        <button id="other">다른 챔피언</button>
+      </div>
+      <div class="cta">
+        <img src="../img/mascot.webp?v=2" alt="">
+        <div><b>실제 게임에서는요?</b><span>게임 끄지 않고 버블 하나로 메타 확인, FreeWorld TFT</span></div>
+        <a href="https://freeworldtft.github.io/freeworld-tft/">무료로 받기</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    FreeWorld_Korea가 만든 비공식 팬 페이지예요. Riot Games와는 관계없습니다.<br>
+    상점 확률과 기물 수는 최근 시즌 공개값 기준이라 실제 게임과 조금 다를 수 있어요. 다른 플레이어가 같은 코스트 기물을 가져가는 건 반영하지 않았습니다.
+  </footer>
+</div>
+<div class="flash" id="flash"></div>
+
+<script src="units.js"></script>
+<script>
+const ODDS={3:[75,25,0,0,0],4:[55,30,15,0,0],5:[45,33,20,2,0],6:[30,40,25,5,0],7:[19,30,40,10,1],8:[15,20,32,30,3],9:[10,17,25,33,15],10:[5,10,20,40,25]};
+const POOL={1:30,2:25,3:18,4:10,5:9};
+const REC={1:5,2:6,3:7,4:8,5:9};
+const CCOL=c=>`var(--c${c})`;
+const $=id=>document.getElementById(id);
+const byId={};UNITS.forEach(u=>byId[u[0]]=u);
+const S={cost:4,target:null,lv:8,own:0,oth:0};
+
+// ── 설정 화면 ──
+function renderTabs(){
+  $("tabs").innerHTML=[1,2,3,4,5].map(c=>`<button data-c="${c}" class="${c==S.cost?"on":""}" style="${c==S.cost?`background:${CCOL(c)}`:""}">${c}코스트</button>`).join("");
+}
+function renderGrid(){
+  const list=UNITS.filter(u=>u[2]==S.cost);
+  if(!S.target||byId[S.target][2]!=S.cost)S.target=list[0][0];
+  $("grid").innerHTML=list.map(u=>`<button class="pick ${u[0]==S.target?"on":""}" data-id="${u[0]}"><img src="ic/${u[0]}.webp" alt="">${u[1]}</button>`).join("");
+}
+function renderLv(){
+  $("lv").innerHTML=[3,4,5,6,7,8,9,10].filter(l=>ODDS[l][S.cost-1]>0).map(l=>`<button data-l="${l}" class="${l==S.lv?"on":""}">${l}</button>`).join("");
+}
+function maxOth(){return POOL[S.cost]-9}
+function renderSteps(){
+  S.own=Math.min(Math.max(S.own,0),8);
+  S.oth=Math.min(Math.max(S.oth,0),maxOth());
+  $("own").textContent=S.own;$("oth").textContent=S.oth;
+  $("othHint").textContent=maxOth()===0?`${S.cost}코스트는 ${POOL[S.cost]}장뿐이라, 한 장이라도 뺏기면 3성이 안 돼요.`:`${S.cost}코스트는 챔피언마다 ${POOL[S.cost]}장씩 있어요.`;
+}
+function setCost(c){S.cost=c;S.lv=REC[c];renderTabs();renderGrid();renderLv();renderSteps();}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setCost(+b.dataset.c)};
+$("grid").onclick=e=>{const b=e.target.closest(".pick");if(!b)return;S.target=b.dataset.id;renderGrid()};
+$("lv").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lv=+b.dataset.l;renderLv()};
+document.querySelectorAll(".step button").forEach(b=>b.onclick=()=>{S[b.dataset.k]+=+b.dataset.d;renderSteps()});
+setCost(4);
+
+// ── 상점 엔진 ──
+function Game(cfg,rand=Math.random){
+  const pool={};UNITS.forEach(u=>pool[u[0]]=POOL[u[2]]);
+  pool[cfg.target]-=cfg.own+cfg.oth;
+  const tiers={1:[],2:[],3:[],4:[],5:[]};UNITS.forEach(u=>tiers[u[2]].push(u[0]));
+  const odds=ODDS[cfg.lv];
+  const g={shop:[],gold:0,rolls:0,have:cfg.own,missed:0,tc:byId[cfg.target][2]};
+  function slot(){
+    for(let t=0;t<20;t++){
+      let r=rand()*100,c=1;for(;c<=5;c++){r-=odds[c-1];if(r<0)break}
+      if(c>5)c=5;
+      const ids=tiers[c];let tot=0;for(const id of ids)tot+=pool[id];
+      if(!tot)continue;
+      let x=rand()*tot;for(const id of ids){x-=pool[id];if(x<0){pool[id]--;return id}}
+    }
+    return null;
+  }
+  g.fill=()=>{for(const id of g.shop)if(id)pool[id]++;g.shop=[];for(let i=0;i<5;i++)g.shop.push(slot())};
+  g.reroll=()=>{const m=g.shop.filter(id=>id===cfg.target).length;g.missed+=m;g.gold+=2;g.rolls++;g.fill();return m};
+  g.buy=i=>{if(g.shop[i]!==cfg.target||g.have>=9)return false;g.shop[i]=null;g.have++;g.gold+=g.tc;return true};
+  g.buyAll=()=>{g.shop.forEach((id,i)=>{if(id===cfg.target)g.buy(i)})};
+  g.done=()=>g.have>=9;
+  g.fill();
+  return g;
+}
+function simulate(cfg,n=1000){
+  const out=[];
+  for(let k=0;k<n;k++){const g=Game(cfg);let guard=0;g.buyAll();while(!g.done()&&guard++<5000){g.reroll();g.buyAll()}out.push(g.gold)}
+  return out.sort((a,b)=>a-b);
+}
+
+// ── 게임 화면 ──
+let G=null,cfg=null,timer=null;
+function show(id){["setup","game","res"].forEach(s=>$(s).style.display=s===id?"block":"none");scrollTo({top:0})}
+function start(){
+  cfg={target:S.target,lv:S.lv,own:S.own,oth:S.oth};
+  const u=byId[cfg.target];
+  G=Game(cfg);
+  $("gImg").src=`ic/${u[0]}.webp`;$("gImg").style.borderColor=CCOL(u[2]);
+  $("gName").textContent=`${u[1]} 3성 · 레벨 ${cfg.lv}`;
+  show("game");draw();
+}
+function draw(){
+  const u=byId[cfg.target];
+  $("shop").innerHTML=G.shop.map((id,i)=>{
+    if(!id)return`<div class="card empty"></div>`;
+    const v=byId[id];
+    return`<button class="card ${id===cfg.target?"hit":""}" data-i="${i}" style="border-color:${CCOL(v[2])}"><span class="g">${v[2]}G</span><img src="ic/${id}.webp" alt=""><span class="nm">${v[1]}</span></button>`;
+  }).join("");
+  $("pips").innerHTML=Array.from({length:9},(_,i)=>`<i class="${i<G.have?"on":""}"></i>`).join("");
+  $("gGold").textContent=G.gold;$("gRoll").textContent=G.rolls;
+}
+function flash(t){const f=$("flash");f.textContent=t;f.classList.add("on");clearTimeout(f._h);f._h=setTimeout(()=>f.classList.remove("on"),900)}
+function doRoll(){if(!G||G.done())return;const m=G.reroll();if(m&&!timer)flash(m>1?`앗, ${m}장 놓쳤어요!`:"앗, 놓쳤어요!");draw()}
+$("go").onclick=start;
+$("roll").onclick=doRoll;
+$("shop").onclick=e=>{const b=e.target.closest(".card");if(!b||b.classList.contains("empty"))return;if(G.buy(+b.dataset.i)){draw();if(G.done())finish()}};
+addEventListener("keydown",e=>{if($("game").style.display!=="block")return;if(e.key==="d"||e.key==="D"||e.key==="ㅇ"){e.preventDefault();doRoll()}});
+$("auto").onclick=()=>{
+  if(timer)return;$("auto").textContent="돌리는 중…";
+  timer=setInterval(()=>{for(let k=0;k<3;k++){G.buyAll();if(G.done()){clearInterval(timer);timer=null;draw();finish();return}G.reroll()}draw()},40);
+};
+$("quit").onclick=()=>{clearInterval(timer);timer=null;$("auto").textContent="끝까지 자동";show("setup")};
+
+// ── 결과 ──
+let last=null;
+function finish(){
+  clearInterval(timer);timer=null;$("auto").textContent="끝까지 자동";
+  const u=byId[cfg.target];
+  const sims=simulate(cfg);
+  const less=sims.filter(x=>x<G.gold).length, eq=sims.filter(x=>x===G.gold).length;
+  const p=(less+eq/2)/sims.length;
+  const top=Math.min(99,Math.max(1,Math.round(p*100)));
+  const avg=Math.round(sims.reduce((a,b)=>a+b,0)/sims.length);
+  const verdict=p<.1?"손이 금손이네요":p<.35?"운 좋은 편이에요":p<.65?"딱 평균이에요":p<.9?"좀 말렸네요…":"오늘은 접는 게…";
+  last={u,gold:G.gold,rolls:G.rolls,missed:G.missed,top,verdict,avg,sims};
+  $("rImg").src=`ic/${u[0]}.webp`;$("rImg").style.borderColor=CCOL(u[2]);
+  $("rTitle").textContent=`${u[1]} 3성까지 · 레벨 ${cfg.lv}`;
+  $("rGold").textContent=`${G.gold.toLocaleString()}골드`;
+  $("rVerdict").textContent=verdict;
+  $("rRank").textContent=`리롤 ${G.rolls}번${G.missed?` · 놓친 기물 ${G.missed}장`:""} · 평균 ${avg}골드 · 100명이 돌리면 ${top}등`;
+  // 분포
+  const lo=sims[0],hi=sims[Math.floor(sims.length*.97)],B=28,bins=Array(B).fill(0);
+  const bi=v=>Math.min(B-1,Math.max(0,Math.floor((v-lo)/((hi-lo)||1)*B)));
+  sims.forEach(v=>bins[bi(v)]++);const mx=Math.max(...bins),me=bi(G.gold);
+  $("hist").innerHTML=bins.map((b,i)=>`<i class="${i===me?"me":""}" style="height:${Math.max(3,b/mx*100)}%"></i>`).join("");
+  last.bins=bins;last.me=me;
+  show("res");
+}
+$("again").onclick=start;
+$("other").onclick=()=>show("setup");
+
+// ── 공유 이미지 ──
+async function makeImage(){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const font=(w,s)=>`${w} ${s}px "Pretendard Variable",Pretendard,"Noto Sans KR",sans-serif`;
+  const gr=x.createRadialGradient(W/2,0,50,W/2,0,1100);gr.addColorStop(0,"#1f2a42");gr.addColorStop(1,"#0d0f14");x.fillStyle=gr;x.fillRect(0,0,W,H);
+  const L=last;
+  const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=`ic/${L.u[0]}.webp`});
+  const col=getComputedStyle(document.documentElement).getPropertyValue(`--c${L.u[2]}`).trim();
+  x.fillStyle="#7c8392";x.font=font(700,36);x.fillText("3성 리롤 시뮬레이터",80,120);
+  if(img){x.save();x.beginPath();x.roundRect(80,180,220,220,36);x.clip();x.drawImage(img,80,180,220,220);x.restore();x.lineWidth=10;x.strokeStyle=col;x.beginPath();x.roundRect(80,180,220,220,36);x.stroke()}
+  x.fillStyle="#f0c95a";x.font=font(800,46);x.fillText("★★★",340,240);
+  x.fillStyle="#eef0f4";x.font=font(800,64);x.fillText(L.u[1],340,320);
+  x.fillStyle="#aab0bc";x.font=font(600,36);x.fillText(`레벨 ${cfg.lv} · 리롤 ${L.rolls}번`,340,380);
+  x.fillStyle="#eef0f4";x.font=font(900,190);x.fillText(`${L.gold}`,80,640);
+  const gw=x.measureText(`${L.gold}`).width;x.font=font(800,80);x.fillStyle="#f0c95a";x.fillText("골드",80+gw+20,640);
+  x.fillStyle="#eef0f4";x.font=font(800,66);x.fillText(L.verdict,80,770);
+  x.fillStyle="#aab0bc";x.font=font(600,40);x.fillText(`100명이 돌리면 ${L.top}등 · 평균 ${L.avg}골드`,80,840);
+  const bx=80,by=1130,bw=W-160,bh=200,n=L.bins.length,mx=Math.max(...L.bins),w=bw/n;
+  L.bins.forEach((b,i)=>{const h=Math.max(6,b/mx*bh);x.fillStyle=i===L.me?"#f0c95a":"#2c3445";x.beginPath();x.roundRect(bx+i*w+3,by-h,w-6,h,6);x.fill()});
+  x.fillStyle="#2a2f3c";x.fillRect(0,H-150,W,1);
+  x.fillStyle="#eef0f4";x.font=font(800,40);x.fillText("너도 돌려 보기",80,H-70);
+  x.fillStyle="#8bb8ff";x.font=font(600,34);x.textAlign="right";x.fillText("freeworldtft.github.io/reroll",W-80,H-70);
+  return new Promise(r=>c.toBlob(r,"image/png"));
+}
+$("share").onclick=async()=>{
+  const b=$("share");b.textContent="이미지 만드는 중…";
+  try{
+    const blob=await makeImage();const file=new File([blob],"reroll.png",{type:"image/png"});
+    const text=`${last.u[1]} 3성 ${last.gold}골드 컷, 100명 중 ${last.top}등 ㅋㅋ 너도 돌려 봐`;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],text,url:"https://freeworldtft.github.io/reroll/"}).catch(()=>{});
+    }else{
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`리롤_${last.u[1]}_${last.gold}골드.png`;a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    }
+  }finally{b.textContent="결과 이미지 공유"}
+};
+</script>
+</body>
+</html>
