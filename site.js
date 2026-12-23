@@ -4,19 +4,24 @@
 // 링크를 넣으면 "소개" 페이지 맨 아래에 한 줄로만 보입니다. 비워 두면 아무것도 안 보여요.
 const COFFEE_URL = "";
 
-// ── 누적 다운로드 ──────────────────────────────────────
+// ── 다운로드 수 ──────────────────────────────────────
+// 프로그램을 추가하면 여기에 저장소 이름과 받는 파일 형식을 한 줄 더합니다.
+const REPOS = { "freeworld-tft": /\.apk$/i, "freeworld-capture": /\.(zip|exe|msix)$/i };
+const SHOW_FROM = 100;   // 이 수가 넘으면 프로그램 카드에도 보입니다
 (async () => {
   const el = document.getElementById("sDl");
   if (!el) return;
   try {
-    const r = await fetch("https://api.github.com/repos/freeworldtft/freeworld-tft/releases?per_page=100");
-    if (!r.ok) return;
-    let n = 0;
-    for (const rel of await r.json()) {
-      if (!rel.tag_name.startsWith("app")) continue;
-      for (const a of rel.assets) n += a.download_count;
-    }
-    if (n > 0) el.textContent = n.toLocaleString("ko-KR");
+    const each = await Promise.all(Object.entries(REPOS).map(async ([repo, re]) => {
+      const r = await fetch(`https://api.github.com/repos/freeworldtft/${repo}/releases?per_page=100`);
+      if (!r.ok) throw r.status;
+      let n = 0;
+      for (const rel of await r.json()) for (const a of rel.assets) if (re.test(a.name)) n += a.download_count;
+      const c = document.querySelector(`.cnt[data-repo="${repo}"]`);
+      if (c && n >= SHOW_FROM) { c.textContent = `지금까지 ${n.toLocaleString("ko-KR")}회 다운로드`; c.hidden = false; }
+      return n;
+    }));
+    el.textContent = each.reduce((a, b) => a + b, 0).toLocaleString("ko-KR");
   } catch (e) { /* 실패하면 기본값 그대로 */ }
 })();
 

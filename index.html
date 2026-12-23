@@ -1,19 +1,25 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-ads>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FreeWorld_Korea — 광고 없이, 영원히 무료로</title>
-<meta name="description" content="쓰다가 불편했던 프로그램을 가볍게 다시 만듭니다. 광고도, 결제도, 회원가입도 없는 FreeWorld_Korea의 무료 프로그램들.">
-<meta property="og:title" content="FreeWorld_Korea — 광고 없이, 영원히 무료로">
+<title>광고 없는 무료 프로그램과 앱 | FreeWorld_Korea</title>
+<meta name="description" content="광고 없는 윈도우 캡처 프로그램 FreeWorld Capture, 롤토체스 메타 덱 추천 앱 롤체버블. 회원가입 없이 무료로 받아 쓰실 수 있습니다.">
+<meta property="og:title" content="광고 없는 무료 프로그램과 앱 | FreeWorld_Korea">
 <meta property="og:description" content="쓰다가 불편했던 프로그램을 가볍게 다시 만듭니다. 광고·결제·회원가입 없음.">
-<meta property="og:image" content="https://freeworldtft.github.io/img/og.png">
+<meta property="og:image" content="https://freeworldtft.github.io/img/og.png?v=2">
+<meta property="og:url" content="https://freeworldtft.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeWorld_Korea">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://freeworldtft.github.io/">
 <meta name="google-site-verification" content="-CwM19MXqa7r5BbC2jsEtEoQN0xaTcpZM7ImLCMA-o0">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"FreeWorld_Korea","url":"https://freeworldtft.github.io/","inLanguage":"ko"},{"@type":"SoftwareApplication","name":"FreeWorld Capture","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.4","downloadUrl":"https://github.com/freeworldtft/freeworld-capture/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}},{"@type":"SoftwareApplication","name":"롤체버블","operatingSystem":"Android","applicationCategory":"GameApplication","url":"https://freeworldtft.github.io/freeworld-tft/","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}]}</script>
 <link rel="icon" href="img/favicon.png?v=2">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="/ga.js" defer></script>
 </head>
 <body>
 
@@ -21,10 +27,11 @@
   <div class="wrap">
     <a class="logo" href="./"><img src="img/mascot.webp?v=2" alt="">FreeWorld<small>_Korea</small></a>
     <nav>
-      <a href="#apps">프로그램</a>
-      <a href="#promise" class="hide-xs">약속</a>
+      <a href="./#mobile">모바일 앱</a>
+      <a href="./#pc">PC 프로그램</a>
+      <a href="https://freeworld-korea.tistory.com" class="hide-xs">블로그</a>
       <a href="about.html" class="hide-xs">소개</a>
-      <a href="reroll/" class="cta">리롤 시뮬레이터</a>
+      <a href="reroll/" class="cta hide-xs">리롤 시뮬레이터</a>
     </nav>
   </div>
 </header>
@@ -36,13 +43,13 @@
       <h1><span class="ln">쓰다가 불편했던 프로그램,</span> <span class="ln hl">가볍게 다시 만듭니다</span></h1>
       <p class="lead">광고 없이, 가볍게, 설명서 없이 바로. 매일 쓰는 프로그램의 불편함을 고쳐 무료로 배포합니다.</p>
       <div class="btns">
-        <a class="btn" href="#apps">프로그램 보기</a>
-        <a class="btn ghost" href="about.html">FreeWorld 소개</a>
+        <a class="btn" href="#pc">PC 프로그램</a>
+        <a class="btn ghost" href="#mobile">모바일 앱</a>
       </div>
       <div class="stats">
-        <div><b id="sApps">2</b><span>만든 프로그램</span></div>
-        <div><b id="sDl">3,000+</b><span>누적 다운로드</span></div>
-        <div><b>0</b><span>광고</span></div>
+        <div><b id="sApps">2</b><span>프로그램과 앱</span></div>
+        <div><b id="sDl">3,400+</b><span>누적 다운로드</span></div>
+        <div><b>0</b><span>프로그램 속 광고</span></div>
         <div><b>0원</b><span>이용 요금</span></div>
       </div>
     </div>
@@ -53,86 +60,77 @@
   </div>
 </section>
 
-<section id="apps" class="alt">
+<section id="pc" class="alt">
   <div class="wrap">
     <div class="sh">
-      <div class="k">PROGRAMS</div>
-      <h2>지금 쓸 수 있는 프로그램</h2>
-      <p>기능 많은 것보다 하나라도 제대로 편한 쪽을 좋아합니다.</p>
+      <div class="k">PC 프로그램</div>
+      <h2>윈도우에서 쓰는 프로그램</h2>
     </div>
-    <div class="apps">
-
-      <article class="app">
-        <div class="shot"><img src="img/tft-shot.webp?v=2" alt="롤토체스 화면 위에 롤체버블 메타 조합 패널이 떠 있는 모습" loading="lazy"></div>
-        <div class="body">
-          <div class="title">
-            <img src="img/mascot.webp?v=2" alt="">
-            <div><h3>롤체버블</h3><small>롤토체스 메타 덱 추천 · Android</small></div>
-          </div>
-          <div class="tags"><span class="tag live">배포 중</span><span class="tag">2MB</span><span class="tag">게임 중 통신 없음</span></div>
-          <p>게임을 끄지 않고, 화면 위 버블 하나로 지금 메타를 확인합니다.</p>
-          <ul>
-            <li>메타 조합과 배치를 한 화면에</li>
-            <li>유닛별 삼신기·자주 드는 아이템</li>
-            <li>콜라보 챔피언만 고르면 완성 조합 추천</li>
-          </ul>
-          <div class="btns">
-            <a class="btn sm" href="https://freeworldtft.github.io/freeworld-tft/">자세히 보기</a>
-            <a class="btn sm ghost" href="https://github.com/freeworldtft/freeworld-tft/releases/latest/download/FreeWorldTFT.apk">APK 받기</a>
-          </div>
+    <article class="app wide">
+      <div class="shot gif"><img src="img/capture.gif" alt="영역을 드래그해 찍고 점선 박스, 번호, 모자이크를 넣어 채팅창에 붙여넣는 과정" width="960" height="652" loading="lazy"></div>
+      <div class="body">
+        <div class="title">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#2f6fe4"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 18v-6h6M26 12h6v6M32 26v6h-6M18 32h-6v-6"/></g><circle cx="22" cy="22" r="3.2" fill="#fff"/></svg>
+          <div><h3>FreeWorld Capture</h3><small>화면 캡처 · Windows 10/11</small></div>
         </div>
-      </article>
-
-      <article class="app">
-        <div class="shot">
-          <svg viewBox="0 0 640 340" role="img" aria-label="캡처 편집 창 예시: 화살표, 번호, 모자이크가 그려진 캡처 이미지">
-            <rect width="640" height="340" fill="#0b0d12"/>
-            <rect x="34" y="26" width="572" height="300" rx="10" fill="#1b1f28" stroke="#2d3340"/>
-            <rect x="34" y="26" width="572" height="34" rx="10" fill="#222733"/>
-            <rect x="34" y="50" width="572" height="10" fill="#222733"/>
-            <g fill="#3a4152"><rect x="50" y="36" width="44" height="14" rx="4"/><rect x="100" y="36" width="44" height="14" rx="4"/><rect x="150" y="36" width="44" height="14" rx="4"/><rect x="200" y="36" width="44" height="14" rx="4"/></g>
-            <rect x="250" y="36" width="44" height="14" rx="4" fill="#3a6fd1"/>
-            <rect x="56" y="76" width="420" height="232" rx="6" fill="#f4f6fa"/>
-            <rect x="74" y="94" width="170" height="14" rx="3" fill="#c9d0dc"/>
-            <rect x="74" y="118" width="250" height="10" rx="3" fill="#dde2ea"/>
-            <rect x="74" y="136" width="220" height="10" rx="3" fill="#dde2ea"/>
-            <rect x="74" y="168" width="150" height="96" rx="6" fill="#dfe6f3"/>
-            <rect x="240" y="168" width="214" height="40" rx="6" fill="#e9edf3"/>
-            <g>
-              <rect x="248" y="178" width="10" height="10" fill="#9aa3b3"/><rect x="258" y="178" width="10" height="10" fill="#c4cad6"/><rect x="268" y="178" width="10" height="10" fill="#aab2c0"/><rect x="278" y="178" width="10" height="10" fill="#8f98a8"/><rect x="288" y="178" width="10" height="10" fill="#bcc3cf"/><rect x="298" y="178" width="10" height="10" fill="#a2aaba"/><rect x="308" y="178" width="10" height="10" fill="#c9cfda"/><rect x="318" y="178" width="10" height="10" fill="#959eae"/>
-              <rect x="248" y="188" width="10" height="10" fill="#c1c8d4"/><rect x="258" y="188" width="10" height="10" fill="#959eae"/><rect x="268" y="188" width="10" height="10" fill="#b6bdca"/><rect x="278" y="188" width="10" height="10" fill="#c9cfda"/><rect x="288" y="188" width="10" height="10" fill="#9aa3b3"/><rect x="298" y="188" width="10" height="10" fill="#bfc6d2"/><rect x="308" y="188" width="10" height="10" fill="#a2aaba"/><rect x="318" y="188" width="10" height="10" fill="#b0b8c5"/>
-            </g>
-            <text x="340" y="196" font-size="12" fill="#7c8392" font-family="sans-serif">주문번호 가림</text>
-            <rect x="66" y="160" width="166" height="112" rx="6" fill="none" stroke="#e5484d" stroke-width="3"/>
-            <circle cx="66" cy="160" r="13" fill="#e5484d"/><text x="66" y="165" font-size="14" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">1</text>
-            <path d="M420 270 L 340 236" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
-            <path d="M340 236 L 356 236 M340 236 L 349 249" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="432" cy="276" r="13" fill="#e5484d"/><text x="432" y="281" font-size="14" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">2</text>
-            <rect x="492" y="76" width="98" height="232" rx="6" fill="#151821"/>
-            <g fill="#262b37"><rect x="502" y="88" width="78" height="46" rx="4"/><rect x="502" y="142" width="78" height="46" rx="4"/><rect x="502" y="196" width="78" height="46" rx="4"/><rect x="502" y="250" width="78" height="46" rx="4"/></g>
-            <rect x="502" y="88" width="78" height="46" rx="4" fill="none" stroke="#5b9bff" stroke-width="2"/>
-            <g transform="translate(440 236)"><rect width="148" height="30" rx="15" fill="#5b9bff"/><text x="74" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">클립보드에 복사됨</text></g>
-          </svg>
+        <div class="tags"><span class="tag live">배포 중 · 1.4</span><span class="tag">250KB 이하</span><span class="tag">설치 없이 실행</span></div>
+        <p>찍고, 표시하고, 바로 붙여넣습니다. 저장도, 파일 첨부도 필요 없습니다.</p>
+        <ul>
+          <li>점선 박스, 번호 ①②③, 모자이크를 한 창에서</li>
+          <li>찍은 화면을 다른 창 위에 띄워 두기</li>
+          <li>긴 화면도 한 장으로 이어 찍기</li>
+        </ul>
+        <div class="btns">
+          <a class="btn sm" data-dl="FreeWorld Capture" href="https://github.com/freeworldtft/freeworld-capture/releases/download/v1.4/FreeWorldCapture_v1.4.zip">윈도우용 받기</a>
+          <a class="btn sm ghost" href="https://freeworld-korea.tistory.com/1">자세히 보기</a>
         </div>
-        <div class="body">
-          <div class="title">
-            <svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#2f6fe4"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M12 18v-6h6M26 12h6v6M32 26v6h-6M18 32h-6v-6"/></g><circle cx="22" cy="22" r="3.2" fill="#fff"/></svg>
-            <div><h3>Free World Capture</h3><small>화면 캡처 · Windows 10/11</small></div>
-          </div>
-          <div class="tags"><span class="tag soon">곧 공개</span><span class="tag">150KB</span><span class="tag">설치 없이 실행</span></div>
-          <p>찍는 순간 클립보드로. 카톡·노션·엑셀에 바로 붙여넣습니다.</p>
-          <ul>
-            <li>영역·창·전체 화면, 방향키로 1px 미세 조정</li>
-            <li>번호 ①②③, 화살표, 모자이크를 한 창에서</li>
-            <li>최근 캡처 30장 자동 보관</li>
-          </ul>
-          <div class="btns">
-            <span class="btn sm ghost" aria-disabled="true">공개 준비 중</span>
-          </div>
-        </div>
-      </article>
+        <small class="cnt" data-repo="freeworld-capture" hidden></small>
+      </div>
+    </article>
+  </div>
+</section>
 
+<section id="mobile">
+  <div class="wrap">
+    <div class="sh">
+      <div class="k">모바일 앱</div>
+      <h2>휴대폰에서 쓰는 앱</h2>
     </div>
+    <article class="app wide">
+      <div class="shot"><img src="img/tft-shot.webp?v=3" alt="롤체버블에서 조합 하나를 눌러 추천 배치와 레벨업 순서를 보는 화면" width="1600" height="935" loading="lazy"></div>
+      <div class="body">
+        <div class="title">
+          <img src="img/mascot.webp?v=2" alt="">
+          <div><h3>롤체버블</h3><small>롤토체스 메타 덱 추천 · Android</small></div>
+        </div>
+        <div class="tags"><span class="tag live">배포 중</span><span class="tag">2MB</span><span class="tag">게임 중 통신 없음</span></div>
+        <p>게임을 끄지 않고, 화면 위 버블 하나로 지금 메타를 확인합니다.</p>
+        <ul>
+          <li>메타 조합과 배치를 한 화면에</li>
+          <li>유닛별 삼신기와 자주 드는 아이템</li>
+          <li>콜라보 챔피언만 고르면 완성 조합 추천</li>
+        </ul>
+        <div class="btns">
+          <a class="btn sm" data-dl="롤체버블" href="https://github.com/freeworldtft/freeworld-tft/releases/latest/download/FreeWorldTFT.apk">안드로이드 앱 받기</a>
+          <a class="btn sm ghost" href="https://freeworldtft.github.io/freeworld-tft/">자세히 보기</a>
+        </div>
+        <small class="cnt" data-repo="freeworld-tft" hidden></small>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sh">
+      <div class="k">만드는 이야기</div>
+      <h2>프로그램을 만들며 겪은 일을 적습니다</h2>
+    </div>
+    <div class="posts">
+      <a href="https://freeworld-korea.tistory.com/3"><b>Windows의 PC 보호 창이 뜨는 이유와 해결 방법</b><span>직접 만든 프로그램을 나눠 드리려다 만난 파란 창</span></a>
+      <a href="https://freeworld-korea.tistory.com/1"><b>광고 없는 캡쳐 프로그램을 직접 만들었습니다</b><span>설치 USB에서 시작된 첫 번째 프로그램</span></a>
+    </div>
+    <p style="margin:18px 0 0"><a href="https://freeworld-korea.tistory.com">블로그에서 더 보기</a></p>
   </div>
 </section>
 
@@ -145,14 +143,14 @@
     </div>
     <div class="promise">
       <div class="pcard"><div class="ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M3 3l18 18"/></svg></div><b>영원히 무료</b><span>나중에 유료로 바꾸거나 좋은 기능만 잠가 두는 일은 없어요.</span></div>
-      <div class="pcard"><div class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 3l18 18"/></svg></div><b>광고 없음</b><span>광고 보려고 프로그램 켜는 사람은 없으니까요.</span></div>
-      <div class="pcard"><div class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><b>정보 수집 없음</b><span>가입 없이 바로 씁니다. 필요 없는 정보는 아예 안 받아요.</span></div>
+      <div class="pcard"><div class="ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 3l18 18"/></svg></div><b>광고 없음</b><span>프로그램과 앱 안에는 광고를 넣지 않습니다.</span></div>
+      <div class="pcard"><div class="ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><b>정보 수집 없음</b><span>프로그램은 가입 없이 바로 쓰고, 정보를 밖으로 보내지 않습니다.</span></div>
       <div class="pcard"><div class="ic pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><b>가볍고 쉽게</b><span>켜자마자 바로. 설명서 안 읽어도 되게 만듭니다.</span></div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<section class="alt" id="next">
   <div class="wrap">
     <div class="sh">
       <div class="k">HOW WE MAKE</div>
@@ -190,11 +188,13 @@
       <a href="about.html">소개</a>
       <a href="https://freeworldtft.github.io/freeworld-tft/">롤체버블</a>
       <a href="https://github.com/freeworldtft">GitHub</a>
+      <a href="https://freeworld-korea.tistory.com">블로그</a>
+      <a href="privacy.html">개인정보처리방침</a>
       <a href="mailto:freeworldtft@gmail.com">문의</a>
     </nav>
   </div>
 </footer>
 
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

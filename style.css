@@ -51,7 +51,7 @@ h1 .ln { display: block; }
 h1 .hl { background: linear-gradient(90deg, var(--ac2), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
 .lead { font-size: 1.12rem; color: var(--tx2); margin: 0 0 28px; max-width: 34em; }
 .mascot { position: relative; justify-self: center; width: min(300px, 70vw); }
-.mascot img { width: 100%; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); animation: bob 4s ease-in-out infinite; }
+.mascot img { width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); animation: bob 4s ease-in-out infinite; }
 .mascot .bubble { position: absolute; top: 4%; right: -6%; background: var(--card); border: 1px solid var(--line); color: var(--tx); font-weight: 700; font-size: .92rem; padding: 8px 14px; border-radius: 14px 14px 14px 4px; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
 @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
 
@@ -87,6 +87,18 @@ h1 .hl { background: linear-gradient(90deg, var(--ac2), var(--amber)); -webkit-b
 .tag.live { color: var(--good); border-color: rgba(111,214,107,.35); background: rgba(111,214,107,.08); }
 .tag.soon { color: var(--amber); border-color: rgba(240,201,90,.35); background: rgba(240,201,90,.08); }
 .app .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.app.wide { display: grid; grid-template-columns: 1.15fr .85fr; }
+.app.wide .shot { aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); display: grid; align-items: center; }
+.app.wide .shot img { height: auto; }
+.cnt { color: var(--tx3); }
+.posts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.posts a { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px 22px; color: var(--tx); }
+.posts a:hover { border-color: #39404f; text-decoration: none; }
+.posts b { display: block; margin-bottom: 4px; }
+.posts span { color: var(--tx2); font-size: .93rem; }
+.letter h2 { font-size: 1.2rem; margin: 1.8em 0 .5em; }
+@media (max-width: 760px) { .app.wide, .posts { grid-template-columns: 1fr; } .app.wide .shot { border-right: 0; border-bottom: 1px solid var(--line); } }
 
 /* promise */
 .promise { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
