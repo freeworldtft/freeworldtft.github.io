@@ -17,6 +17,7 @@
     load("https://www.googletagmanager.com/gtag/js?id=" + GA);
     document.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+      if (a.dataset.dl) { gtag("event", "program_download", { program: a.dataset.dl }); return; }   // 받기 버튼
       if (/\/releases\/.*\.(apk|zip|exe|msix)$/i.test(a.href)) gtag("event", "program_download", { program: /freeworld-tft\//.test(a.href) ? "롤체버블" : /freeworld-capture\//.test(a.href) ? "FreeWorld Capture" : a.href.split("/")[4] });
     });
   }
